@@ -52,7 +52,10 @@ MIN_CHUNK_CHARS = 200          # below this a chunk is context-free noise
 MAX_CHUNK_CHARS = 2000         # above this a section is split even when structural
 
 CHUNK_STRATEGIES = ("fixed", "sentence", "recursive", "structural")
-DEFAULT_STRATEGY = "structural"
+# Set to the measured winner, not the intuitive one. `structural` looks like it
+# should win — it respects the document's own topic boundaries — and it loses by
+# 6 points. See reports/results.md; the experiment is `evaluation.compare_chunking`.
+DEFAULT_STRATEGY = "fixed"
 
 # --------------------------------------------------------------------------- #
 # Retrieval
