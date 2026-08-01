@@ -1,0 +1,12 @@
+# Corpus and built indexes are reproducible artefacts, not source
+data/raw/*
+data/index/*
+!data/**/.gitkeep
+
+.env
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store

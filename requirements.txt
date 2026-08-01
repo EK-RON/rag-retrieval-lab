@@ -1,0 +1,17 @@
+# --- core --------------------------------------------------------------------
+numpy>=1.26
+scipy>=1.11          # sparse matrices for BM25 and the term-document matrix
+scikit-learn>=1.4    # TF-IDF and the truncated SVD used by the local embedder
+pandas>=2.2
+requests>=2.31
+matplotlib>=3.8
+tabulate>=0.9        # markdown rendering of generated reports
+
+# --- optional backends -------------------------------------------------------
+# The system runs, is evaluated and is tested without either of these. Install
+# them to swap in a transformer encoder or a real generator:
+#   pip install sentence-transformers   # dense embeddings
+#   pip install anthropic               # answer generation
+
+# --- tests -------------------------------------------------------------------
+pytest>=8.0
