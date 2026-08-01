@@ -12,89 +12,651 @@
     "  multi    - answering well needs more than one document",
     "",
     "Questions were written first and then verified against the corpus: every target",
-    "PEP exists in the index and its text addresses the question."
+    "PEP exists in the index and its text addresses the question.",
+    "q24 was relabelled after inspection — see its `note`. Reading failure cases is how eval-set errors get found, and an eval set nobody audits silently caps every score in the repository."
   ],
   "questions": [
-    {"id": "q01", "question": "How should I format a docstring for a function?", "relevant": ["PEP-0257"], "type": "lexical", "category": "style"},
-    {"id": "q02", "question": "What is the maximum line length recommended for Python code?", "relevant": ["PEP-0008"], "type": "lexical", "category": "style"},
-    {"id": "q03", "question": "Should I use tabs or spaces for indentation?", "relevant": ["PEP-0008"], "type": "semantic", "category": "style"},
-    {"id": "q04", "question": "What naming style should I use for constants and class names?", "relevant": ["PEP-0008"], "type": "semantic", "category": "style"},
-    {"id": "q05", "question": "Beautiful is better than ugly, explicit is better than implicit", "relevant": ["PEP-0020"], "type": "lexical", "category": "philosophy"},
-    {"id": "q06", "question": "What are the guiding aphorisms of Python's design philosophy?", "relevant": ["PEP-0020"], "type": "semantic", "category": "philosophy"},
-
-    {"id": "q07", "question": "How do I annotate the types of function arguments and return values?", "relevant": ["PEP-0484"], "type": "semantic", "category": "typing"},
-    {"id": "q08", "question": "What is the syntax for annotating a variable's type?", "relevant": ["PEP-0526"], "type": "semantic", "category": "typing"},
-    {"id": "q09", "question": "How does structural subtyping work with Protocol classes?", "relevant": ["PEP-0544"], "type": "lexical", "category": "typing"},
-    {"id": "q10", "question": "Can I write list[int] instead of List[int]?", "relevant": ["PEP-0585"], "type": "semantic", "category": "typing"},
-    {"id": "q11", "question": "How do I write a union type using the pipe operator?", "relevant": ["PEP-0604"], "type": "semantic", "category": "typing"},
-    {"id": "q12", "question": "What is ParamSpec used for?", "relevant": ["PEP-0612"], "type": "lexical", "category": "typing"},
-    {"id": "q13", "question": "How do variadic generics and TypeVarTuple work?", "relevant": ["PEP-0646"], "type": "lexical", "category": "typing"},
-    {"id": "q14", "question": "What is the new syntax for declaring generic classes and functions?", "relevant": ["PEP-0695"], "type": "semantic", "category": "typing"},
-    {"id": "q15", "question": "How do I annotate a method that returns an instance of its own class?", "relevant": ["PEP-0673"], "type": "semantic", "category": "typing"},
-    {"id": "q16", "question": "What is dataclass_transform for?", "relevant": ["PEP-0681"], "type": "lexical", "category": "typing"},
-    {"id": "q17", "question": "How were function annotations originally introduced to Python?", "relevant": ["PEP-3107"], "type": "semantic", "category": "typing"},
-    {"id": "q18", "question": "How can a type checker understand overloaded functions and gradual typing?", "relevant": ["PEP-0484"], "type": "semantic", "category": "typing"},
-
-    {"id": "q19", "question": "How do async and await keywords work as coroutines?", "relevant": ["PEP-0492"], "type": "lexical", "category": "async"},
-    {"id": "q20", "question": "How do I write a generator that produces values asynchronously?", "relevant": ["PEP-0525"], "type": "semantic", "category": "async"},
-    {"id": "q21", "question": "What is the event loop library added to the standard library?", "relevant": ["PEP-3156"], "type": "semantic", "category": "async"},
-    {"id": "q22", "question": "How do I delegate part of a generator to another generator?", "relevant": ["PEP-0380"], "type": "semantic", "category": "language"},
-
-    {"id": "q23", "question": "What is the walrus operator and when should I use it?", "relevant": ["PEP-0572"], "type": "semantic", "category": "language"},
-    {"id": "q24", "question": "How does structural pattern matching with match and case work?", "relevant": ["PEP-0634"], "type": "lexical", "category": "language"},
-    {"id": "q25", "question": "How do formatted string literals with embedded expressions work?", "relevant": ["PEP-0498"], "type": "semantic", "category": "language"},
-    {"id": "q26", "question": "How does the with statement and context manager protocol work?", "relevant": ["PEP-0343"], "type": "lexical", "category": "language"},
-    {"id": "q27", "question": "What is the syntax and semantics of decorators?", "relevant": ["PEP-0318"], "type": "lexical", "category": "language"},
-    {"id": "q28", "question": "Why was a dedicated operator added for matrix multiplication?", "relevant": ["PEP-0465"], "type": "semantic", "category": "language"},
-    {"id": "q29", "question": "How do I declare that some parameters can only be passed positionally?", "relevant": ["PEP-0570"], "type": "semantic", "category": "language"},
-    {"id": "q30", "question": "How can I attach extra information to an exception after it is raised?", "relevant": ["PEP-0678"], "type": "semantic", "category": "language"},
-
-    {"id": "q31", "question": "What goes in pyproject.toml to describe project metadata?", "relevant": ["PEP-0621"], "type": "lexical", "category": "packaging"},
-    {"id": "q32", "question": "How does a build backend get invoked without setup.py?", "relevant": ["PEP-0517"], "type": "semantic", "category": "packaging"},
-    {"id": "q33", "question": "How do I declare which packages are needed to build my project?", "relevant": ["PEP-0518"], "type": "semantic", "category": "packaging"},
-    {"id": "q34", "question": "What are the rules for version numbers and version comparison?", "relevant": ["PEP-0440"], "type": "semantic", "category": "packaging"},
-    {"id": "q35", "question": "What is the format for specifying a dependency with extras and markers?", "relevant": ["PEP-0508"], "type": "semantic", "category": "packaging"},
-    {"id": "q36", "question": "What is the wheel binary distribution format?", "relevant": ["PEP-0427"], "type": "lexical", "category": "packaging"},
-    {"id": "q37", "question": "How does an editable install work with a modern build backend?", "relevant": ["PEP-0660"], "type": "semantic", "category": "packaging"},
-
-    {"id": "q38", "question": "What are abstract base classes and how do they support duck typing?", "relevant": ["PEP-3119"], "type": "lexical", "category": "datamodel"},
-    {"id": "q39", "question": "How can I dispatch a function on the type of its first argument?", "relevant": ["PEP-0443"], "type": "semantic", "category": "datamodel"},
-    {"id": "q40", "question": "What is the numeric tower for integers, rationals and reals?", "relevant": ["PEP-3141"], "type": "semantic", "category": "datamodel"},
-    {"id": "q41", "question": "How does a class customise the creation of its subclasses?", "relevant": ["PEP-0487"], "type": "semantic", "category": "datamodel"},
-    {"id": "q42", "question": "How can C extensions expose the buffer protocol to Python code?", "relevant": ["PEP-0688"], "type": "lexical", "category": "datamodel"},
-
-    {"id": "q43", "question": "What is the interface between web servers and Python applications?", "relevant": ["PEP-3333"], "type": "semantic", "category": "stdlib"},
-    {"id": "q44", "question": "What is the standard API for database drivers?", "relevant": ["PEP-0249"], "type": "semantic", "category": "stdlib"},
-    {"id": "q45", "question": "How was the logging module designed and what are its components?", "relevant": ["PEP-0282"], "type": "semantic", "category": "stdlib"},
-
-    {"id": "q46", "question": "How is Python governed after Guido stepped down as BDFL?", "relevant": ["PEP-0013"], "type": "semantic", "category": "governance"},
-    {"id": "q47", "question": "What are the required sections and workflow for submitting a new PEP?", "relevant": ["PEP-0001"], "type": "semantic", "category": "governance"},
-    {"id": "q48", "question": "What does it mean when a PEP has status Draft, Accepted or Final?", "relevant": ["PEP-0001"], "type": "lexical", "category": "governance"},
-
-    {"id": "q49", "question": "What is a per-interpreter GIL and why would you want one?", "relevant": ["PEP-0684"], "type": "lexical", "category": "runtime"},
-    {"id": "q50", "question": "How can CPython speed up calls to functions and methods?", "relevant": ["PEP-0590"], "type": "semantic", "category": "runtime"},
-    {"id": "q51", "question": "How does the typing module get runtime support from the core language?", "relevant": ["PEP-0560"], "type": "semantic", "category": "typing"},
-
-    {"id": "q52", "question": "type hints", "relevant": ["PEP-0484"], "type": "lexical", "category": "typing"},
-    {"id": "q53", "question": "assignment expressions", "relevant": ["PEP-0572"], "type": "lexical", "category": "language"},
-    {"id": "q54", "question": "structural pattern matching", "relevant": ["PEP-0634"], "type": "lexical", "category": "language"},
-    {"id": "q55", "question": "asynchronous generators", "relevant": ["PEP-0525"], "type": "lexical", "category": "async"},
-
-    {"id": "q56", "question": "I want my code to look like everyone else's. What rules should I follow for whitespace and imports?", "relevant": ["PEP-0008"], "type": "semantic", "category": "style"},
-    {"id": "q57", "question": "My function takes a callable and I want the type checker to preserve its signature.", "relevant": ["PEP-0612"], "type": "semantic", "category": "typing"},
-    {"id": "q58", "question": "I need a shorter way to write Optional[str] in modern Python.", "relevant": ["PEP-0604"], "type": "semantic", "category": "typing"},
-    {"id": "q59", "question": "How do I make my class work with isinstance checks without inheriting from anything?", "relevant": ["PEP-0544", "PEP-3119"], "type": "multi", "category": "typing"},
-    {"id": "q60", "question": "What do I need to publish a package with modern tooling instead of setup.py?", "relevant": ["PEP-0517", "PEP-0518", "PEP-0621"], "type": "multi", "category": "packaging"},
-    {"id": "q61", "question": "How do generic types work, both in the old syntax and the new one?", "relevant": ["PEP-0484", "PEP-0695", "PEP-0585"], "type": "multi", "category": "typing"},
-    {"id": "q62", "question": "What are all the ways to write concurrent code with coroutines?", "relevant": ["PEP-0492", "PEP-0525", "PEP-3156"], "type": "multi", "category": "async"},
-    {"id": "q63", "question": "How do I specify both build requirements and runtime dependencies?", "relevant": ["PEP-0518", "PEP-0508", "PEP-0621"], "type": "multi", "category": "packaging"},
-
-    {"id": "q64", "question": "Why does Python not have a switch statement, and what replaced that need?", "relevant": ["PEP-0634"], "type": "semantic", "category": "language"},
-    {"id": "q65", "question": "What is the recommended way to document what a module does at the top of the file?", "relevant": ["PEP-0257"], "type": "semantic", "category": "style"},
-    {"id": "q66", "question": "How do I mark a parameter as accepting any callable with a specific return type?", "relevant": ["PEP-0484"], "type": "semantic", "category": "typing"},
-    {"id": "q67", "question": "What version scheme should a release candidate or post-release use?", "relevant": ["PEP-0440"], "type": "semantic", "category": "packaging"},
-    {"id": "q68", "question": "vectorcall protocol", "relevant": ["PEP-0590"], "type": "lexical", "category": "runtime"},
-    {"id": "q69", "question": "single dispatch generic functions", "relevant": ["PEP-0443"], "type": "lexical", "category": "datamodel"},
-    {"id": "q70", "question": "How should exceptions be grouped and handled together?", "relevant": ["PEP-0678"], "type": "semantic", "category": "language"}
+    {
+      "id": "q01",
+      "question": "How should I format a docstring for a function?",
+      "relevant": [
+        "PEP-0257"
+      ],
+      "type": "lexical",
+      "category": "style"
+    },
+    {
+      "id": "q02",
+      "question": "What is the maximum line length recommended for Python code?",
+      "relevant": [
+        "PEP-0008"
+      ],
+      "type": "lexical",
+      "category": "style"
+    },
+    {
+      "id": "q03",
+      "question": "Should I use tabs or spaces for indentation?",
+      "relevant": [
+        "PEP-0008"
+      ],
+      "type": "semantic",
+      "category": "style"
+    },
+    {
+      "id": "q04",
+      "question": "What naming style should I use for constants and class names?",
+      "relevant": [
+        "PEP-0008"
+      ],
+      "type": "semantic",
+      "category": "style"
+    },
+    {
+      "id": "q05",
+      "question": "Beautiful is better than ugly, explicit is better than implicit",
+      "relevant": [
+        "PEP-0020"
+      ],
+      "type": "lexical",
+      "category": "philosophy"
+    },
+    {
+      "id": "q06",
+      "question": "What are the guiding aphorisms of Python's design philosophy?",
+      "relevant": [
+        "PEP-0020"
+      ],
+      "type": "semantic",
+      "category": "philosophy"
+    },
+    {
+      "id": "q07",
+      "question": "How do I annotate the types of function arguments and return values?",
+      "relevant": [
+        "PEP-0484"
+      ],
+      "type": "semantic",
+      "category": "typing"
+    },
+    {
+      "id": "q08",
+      "question": "What is the syntax for annotating a variable's type?",
+      "relevant": [
+        "PEP-0526"
+      ],
+      "type": "semantic",
+      "category": "typing"
+    },
+    {
+      "id": "q09",
+      "question": "How does structural subtyping work with Protocol classes?",
+      "relevant": [
+        "PEP-0544"
+      ],
+      "type": "lexical",
+      "category": "typing"
+    },
+    {
+      "id": "q10",
+      "question": "Can I write list[int] instead of List[int]?",
+      "relevant": [
+        "PEP-0585"
+      ],
+      "type": "semantic",
+      "category": "typing"
+    },
+    {
+      "id": "q11",
+      "question": "How do I write a union type using the pipe operator?",
+      "relevant": [
+        "PEP-0604"
+      ],
+      "type": "semantic",
+      "category": "typing"
+    },
+    {
+      "id": "q12",
+      "question": "What is ParamSpec used for?",
+      "relevant": [
+        "PEP-0612"
+      ],
+      "type": "lexical",
+      "category": "typing"
+    },
+    {
+      "id": "q13",
+      "question": "How do variadic generics and TypeVarTuple work?",
+      "relevant": [
+        "PEP-0646"
+      ],
+      "type": "lexical",
+      "category": "typing"
+    },
+    {
+      "id": "q14",
+      "question": "What is the new syntax for declaring generic classes and functions?",
+      "relevant": [
+        "PEP-0695"
+      ],
+      "type": "semantic",
+      "category": "typing"
+    },
+    {
+      "id": "q15",
+      "question": "How do I annotate a method that returns an instance of its own class?",
+      "relevant": [
+        "PEP-0673"
+      ],
+      "type": "semantic",
+      "category": "typing"
+    },
+    {
+      "id": "q16",
+      "question": "What is dataclass_transform for?",
+      "relevant": [
+        "PEP-0681"
+      ],
+      "type": "lexical",
+      "category": "typing"
+    },
+    {
+      "id": "q17",
+      "question": "How were function annotations originally introduced to Python?",
+      "relevant": [
+        "PEP-3107"
+      ],
+      "type": "semantic",
+      "category": "typing"
+    },
+    {
+      "id": "q18",
+      "question": "How can a type checker understand overloaded functions and gradual typing?",
+      "relevant": [
+        "PEP-0484"
+      ],
+      "type": "semantic",
+      "category": "typing"
+    },
+    {
+      "id": "q19",
+      "question": "How do async and await keywords work as coroutines?",
+      "relevant": [
+        "PEP-0492"
+      ],
+      "type": "lexical",
+      "category": "async"
+    },
+    {
+      "id": "q20",
+      "question": "How do I write a generator that produces values asynchronously?",
+      "relevant": [
+        "PEP-0525"
+      ],
+      "type": "semantic",
+      "category": "async"
+    },
+    {
+      "id": "q21",
+      "question": "What is the event loop library added to the standard library?",
+      "relevant": [
+        "PEP-3156"
+      ],
+      "type": "semantic",
+      "category": "async"
+    },
+    {
+      "id": "q22",
+      "question": "How do I delegate part of a generator to another generator?",
+      "relevant": [
+        "PEP-0380"
+      ],
+      "type": "semantic",
+      "category": "language"
+    },
+    {
+      "id": "q23",
+      "question": "What is the walrus operator and when should I use it?",
+      "relevant": [
+        "PEP-0572"
+      ],
+      "type": "semantic",
+      "category": "language"
+    },
+    {
+      "id": "q24",
+      "question": "How does structural pattern matching with match and case work?",
+      "relevant": [
+        "PEP-0634",
+        "PEP-0635",
+        "PEP-0636"
+      ],
+      "type": "lexical",
+      "category": "language",
+      "note": "Label corrected after reading the failure cases: PEP 634 is the specification, 635 the rationale and 636 the tutorial. All three answer 'how does match/case work'; labelling only 634 was scoring a correct retrieval as a miss."
+    },
+    {
+      "id": "q25",
+      "question": "How do formatted string literals with embedded expressions work?",
+      "relevant": [
+        "PEP-0498"
+      ],
+      "type": "semantic",
+      "category": "language"
+    },
+    {
+      "id": "q26",
+      "question": "How does the with statement and context manager protocol work?",
+      "relevant": [
+        "PEP-0343"
+      ],
+      "type": "lexical",
+      "category": "language"
+    },
+    {
+      "id": "q27",
+      "question": "What is the syntax and semantics of decorators?",
+      "relevant": [
+        "PEP-0318"
+      ],
+      "type": "lexical",
+      "category": "language"
+    },
+    {
+      "id": "q28",
+      "question": "Why was a dedicated operator added for matrix multiplication?",
+      "relevant": [
+        "PEP-0465"
+      ],
+      "type": "semantic",
+      "category": "language"
+    },
+    {
+      "id": "q29",
+      "question": "How do I declare that some parameters can only be passed positionally?",
+      "relevant": [
+        "PEP-0570"
+      ],
+      "type": "semantic",
+      "category": "language"
+    },
+    {
+      "id": "q30",
+      "question": "How can I attach extra information to an exception after it is raised?",
+      "relevant": [
+        "PEP-0678"
+      ],
+      "type": "semantic",
+      "category": "language"
+    },
+    {
+      "id": "q31",
+      "question": "What goes in pyproject.toml to describe project metadata?",
+      "relevant": [
+        "PEP-0621"
+      ],
+      "type": "lexical",
+      "category": "packaging"
+    },
+    {
+      "id": "q32",
+      "question": "How does a build backend get invoked without setup.py?",
+      "relevant": [
+        "PEP-0517"
+      ],
+      "type": "semantic",
+      "category": "packaging"
+    },
+    {
+      "id": "q33",
+      "question": "How do I declare which packages are needed to build my project?",
+      "relevant": [
+        "PEP-0518"
+      ],
+      "type": "semantic",
+      "category": "packaging"
+    },
+    {
+      "id": "q34",
+      "question": "What are the rules for version numbers and version comparison?",
+      "relevant": [
+        "PEP-0440"
+      ],
+      "type": "semantic",
+      "category": "packaging"
+    },
+    {
+      "id": "q35",
+      "question": "What is the format for specifying a dependency with extras and markers?",
+      "relevant": [
+        "PEP-0508"
+      ],
+      "type": "semantic",
+      "category": "packaging"
+    },
+    {
+      "id": "q36",
+      "question": "What is the wheel binary distribution format?",
+      "relevant": [
+        "PEP-0427"
+      ],
+      "type": "lexical",
+      "category": "packaging"
+    },
+    {
+      "id": "q37",
+      "question": "How does an editable install work with a modern build backend?",
+      "relevant": [
+        "PEP-0660"
+      ],
+      "type": "semantic",
+      "category": "packaging"
+    },
+    {
+      "id": "q38",
+      "question": "What are abstract base classes and how do they support duck typing?",
+      "relevant": [
+        "PEP-3119"
+      ],
+      "type": "lexical",
+      "category": "datamodel"
+    },
+    {
+      "id": "q39",
+      "question": "How can I dispatch a function on the type of its first argument?",
+      "relevant": [
+        "PEP-0443"
+      ],
+      "type": "semantic",
+      "category": "datamodel"
+    },
+    {
+      "id": "q40",
+      "question": "What is the numeric tower for integers, rationals and reals?",
+      "relevant": [
+        "PEP-3141"
+      ],
+      "type": "semantic",
+      "category": "datamodel"
+    },
+    {
+      "id": "q41",
+      "question": "How does a class customise the creation of its subclasses?",
+      "relevant": [
+        "PEP-0487"
+      ],
+      "type": "semantic",
+      "category": "datamodel"
+    },
+    {
+      "id": "q42",
+      "question": "How can C extensions expose the buffer protocol to Python code?",
+      "relevant": [
+        "PEP-0688"
+      ],
+      "type": "lexical",
+      "category": "datamodel"
+    },
+    {
+      "id": "q43",
+      "question": "What is the interface between web servers and Python applications?",
+      "relevant": [
+        "PEP-3333"
+      ],
+      "type": "semantic",
+      "category": "stdlib"
+    },
+    {
+      "id": "q44",
+      "question": "What is the standard API for database drivers?",
+      "relevant": [
+        "PEP-0249"
+      ],
+      "type": "semantic",
+      "category": "stdlib"
+    },
+    {
+      "id": "q45",
+      "question": "How was the logging module designed and what are its components?",
+      "relevant": [
+        "PEP-0282"
+      ],
+      "type": "semantic",
+      "category": "stdlib"
+    },
+    {
+      "id": "q46",
+      "question": "How is Python governed after Guido stepped down as BDFL?",
+      "relevant": [
+        "PEP-0013"
+      ],
+      "type": "semantic",
+      "category": "governance"
+    },
+    {
+      "id": "q47",
+      "question": "What are the required sections and workflow for submitting a new PEP?",
+      "relevant": [
+        "PEP-0001"
+      ],
+      "type": "semantic",
+      "category": "governance"
+    },
+    {
+      "id": "q48",
+      "question": "What does it mean when a PEP has status Draft, Accepted or Final?",
+      "relevant": [
+        "PEP-0001"
+      ],
+      "type": "lexical",
+      "category": "governance"
+    },
+    {
+      "id": "q49",
+      "question": "What is a per-interpreter GIL and why would you want one?",
+      "relevant": [
+        "PEP-0684"
+      ],
+      "type": "lexical",
+      "category": "runtime"
+    },
+    {
+      "id": "q50",
+      "question": "How can CPython speed up calls to functions and methods?",
+      "relevant": [
+        "PEP-0590"
+      ],
+      "type": "semantic",
+      "category": "runtime"
+    },
+    {
+      "id": "q51",
+      "question": "How does the typing module get runtime support from the core language?",
+      "relevant": [
+        "PEP-0560"
+      ],
+      "type": "semantic",
+      "category": "typing"
+    },
+    {
+      "id": "q52",
+      "question": "type hints",
+      "relevant": [
+        "PEP-0484"
+      ],
+      "type": "lexical",
+      "category": "typing"
+    },
+    {
+      "id": "q53",
+      "question": "assignment expressions",
+      "relevant": [
+        "PEP-0572"
+      ],
+      "type": "lexical",
+      "category": "language"
+    },
+    {
+      "id": "q54",
+      "question": "structural pattern matching",
+      "relevant": [
+        "PEP-0634"
+      ],
+      "type": "lexical",
+      "category": "language"
+    },
+    {
+      "id": "q55",
+      "question": "asynchronous generators",
+      "relevant": [
+        "PEP-0525"
+      ],
+      "type": "lexical",
+      "category": "async"
+    },
+    {
+      "id": "q56",
+      "question": "I want my code to look like everyone else's. What rules should I follow for whitespace and imports?",
+      "relevant": [
+        "PEP-0008"
+      ],
+      "type": "semantic",
+      "category": "style"
+    },
+    {
+      "id": "q57",
+      "question": "My function takes a callable and I want the type checker to preserve its signature.",
+      "relevant": [
+        "PEP-0612"
+      ],
+      "type": "semantic",
+      "category": "typing"
+    },
+    {
+      "id": "q58",
+      "question": "I need a shorter way to write Optional[str] in modern Python.",
+      "relevant": [
+        "PEP-0604"
+      ],
+      "type": "semantic",
+      "category": "typing"
+    },
+    {
+      "id": "q59",
+      "question": "How do I make my class work with isinstance checks without inheriting from anything?",
+      "relevant": [
+        "PEP-0544",
+        "PEP-3119"
+      ],
+      "type": "multi",
+      "category": "typing"
+    },
+    {
+      "id": "q60",
+      "question": "What do I need to publish a package with modern tooling instead of setup.py?",
+      "relevant": [
+        "PEP-0517",
+        "PEP-0518",
+        "PEP-0621"
+      ],
+      "type": "multi",
+      "category": "packaging"
+    },
+    {
+      "id": "q61",
+      "question": "How do generic types work, both in the old syntax and the new one?",
+      "relevant": [
+        "PEP-0484",
+        "PEP-0695",
+        "PEP-0585"
+      ],
+      "type": "multi",
+      "category": "typing"
+    },
+    {
+      "id": "q62",
+      "question": "What are all the ways to write concurrent code with coroutines?",
+      "relevant": [
+        "PEP-0492",
+        "PEP-0525",
+        "PEP-3156"
+      ],
+      "type": "multi",
+      "category": "async"
+    },
+    {
+      "id": "q63",
+      "question": "How do I specify both build requirements and runtime dependencies?",
+      "relevant": [
+        "PEP-0518",
+        "PEP-0508",
+        "PEP-0621"
+      ],
+      "type": "multi",
+      "category": "packaging"
+    },
+    {
+      "id": "q64",
+      "question": "Why does Python not have a switch statement, and what replaced that need?",
+      "relevant": [
+        "PEP-0634"
+      ],
+      "type": "semantic",
+      "category": "language"
+    },
+    {
+      "id": "q65",
+      "question": "What is the recommended way to document what a module does at the top of the file?",
+      "relevant": [
+        "PEP-0257"
+      ],
+      "type": "semantic",
+      "category": "style"
+    },
+    {
+      "id": "q66",
+      "question": "How do I mark a parameter as accepting any callable with a specific return type?",
+      "relevant": [
+        "PEP-0484"
+      ],
+      "type": "semantic",
+      "category": "typing"
+    },
+    {
+      "id": "q67",
+      "question": "What version scheme should a release candidate or post-release use?",
+      "relevant": [
+        "PEP-0440"
+      ],
+      "type": "semantic",
+      "category": "packaging"
+    },
+    {
+      "id": "q68",
+      "question": "vectorcall protocol",
+      "relevant": [
+        "PEP-0590"
+      ],
+      "type": "lexical",
+      "category": "runtime"
+    },
+    {
+      "id": "q69",
+      "question": "single dispatch generic functions",
+      "relevant": [
+        "PEP-0443"
+      ],
+      "type": "lexical",
+      "category": "datamodel"
+    },
+    {
+      "id": "q70",
+      "question": "How should exceptions be grouped and handled together?",
+      "relevant": [
+        "PEP-0678"
+      ],
+      "type": "semantic",
+      "category": "language"
+    }
   ]
 }
